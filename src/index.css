@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Store design tokens (PRD 8.4, light theme). Components read the Tailwind theme,
+   which maps to these values, so a future re-theme happens in one file. */
+:root {
+  color-scheme: light;
+  --store-bg: #f6f7f9;
+  --store-surface: #ffffff;
+  --store-text: #1b1f23;
+  --store-accent: #0f9d8a;
+  --store-sale: #e5484d;
+  --store-line: #e4e8ec;
+  --store-muted: #5c6670;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-store-bg text-store-text antialiased;
+}
+
+/* Long product titles and prices are compared across a grid; keep digit widths stable. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

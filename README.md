@@ -1,29 +1,58 @@
 # Smart Restock AI
 
-Storefront and restock decisions for small grocery shops and online sellers.
+Storefront for the Smart Restock AI project: a demo shop that runs on live product
+data.
 
-## Status
+## What works
 
-This repository is new. The app code will come from the DemandIQ Smart Restock
-project: Vite + React + TypeScript, with Supabase for data.
+- Product grid with search, category filter and pagination
+- Product page with an image gallery, stock, rating and a quantity stepper
+- Cart with quantity limits, totals and a demo checkout
+- Bangla-first text with an English toggle
+- Banner slider and a flash sale strip with a countdown
 
-## Storefront demo
+## Run it
 
-A working shop front already exists, on live product data:
+```bash
+npm install
+npm run dev        # http://127.0.0.1:5190
+npm run build      # type check, then production build
+npm run preview
+```
 
-- product grid with search, category filter and pagination
-- product page with an image gallery, stock and a quantity stepper
-- cart and a demo checkout
-
-It lives in the `store/` folder of
-[cha-bagan-ops-ai](https://github.com/asifalvee7-lang/cha-bagan-ops-ai).
+Set `STORE_PORT` to use another port.
 
 ## Data
 
-Product data and images come from [DummyJSON](https://dummyjson.com). No product is
-hardcoded. All requests and field mapping sit in one service module, so the data
-provider can be replaced without touching the UI.
+Product data and images come from [DummyJSON](https://dummyjson.com):
+`GET /products?limit=0` and `GET /products/:id`. No product is hardcoded. The HTTP
+calls, the field mapping and the error types live in `src/services/catalog/`, so
+another provider can replace DummyJSON without changes to the UI.
+
+Orders are not sent to a server. Checkout writes a demo sale to `localStorage`
+(key `shopiq.sales.v1`) and stock does not change.
+
+## Layout
+
+```
+index.html             entry HTML
+src/main.tsx           mount point
+src/App.tsx            providers, demo bar, route switch
+src/pages/             StorePage, ProductPage, CartPage
+src/components/        header, banner slider, flash sale strip, grid, cards, states
+src/hooks/             useProducts, useProduct, useDebouncedValue
+src/services/catalog/  HTTP, mapping and types (the data provider seam)
+src/cart/              cart reducer and context
+src/lib/               router, i18n, sales record, formatters
+```
 
 ## Stack
 
-Vite, React 18, TypeScript, Tailwind CSS v3.
+Vite 5, React 18, TypeScript 5, Tailwind CSS 3. Routes are hash routes (`#/`,
+`#/product/:id`, `#/cart`), so a static host can serve the build as it is.
+
+## Origin
+
+The code started inside the `store/` folder of
+[cha-bagan-ops-ai](https://github.com/asifalvee7-lang/cha-bagan-ops-ai) and now
+lives here at the repository root.
