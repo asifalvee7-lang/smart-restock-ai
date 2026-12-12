@@ -3,6 +3,13 @@
 Storefront for the Smart Restock AI project: a demo shop that runs on live product
 data.
 
+## Live demo
+
+https://asifalvee7-lang.github.io/smart-restock-ai/
+
+GitHub Actions builds `main` and GitHub Pages serves `dist/`. Every push to `main`
+redeploys the site.
+
 ## What works
 
 - Product grid with search, category filter and pagination
