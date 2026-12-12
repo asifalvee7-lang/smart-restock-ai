@@ -51,8 +51,4 @@ src/lib/               router, i18n, sales record, formatters
 Vite 5, React 18, TypeScript 5, Tailwind CSS 3. Routes are hash routes (`#/`,
 `#/product/:id`, `#/cart`), so a static host can serve the build as it is.
 
-## Origin
 
-The code started inside the `store/` folder of
-[cha-bagan-ops-ai](https://github.com/asifalvee7-lang/cha-bagan-ops-ai) and now
-lives here at the repository root.
